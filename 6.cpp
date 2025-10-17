@@ -1,17 +1,12 @@
 #include <bits/stdc++.h>
 using namespace std;
 int main() {
-    int t;
-    cin>>t;
-    while(t--) {
-        int n,x;
-        cin>>n>>x;
-        if(x%2!=0) {
-            cout<<n<<"\n";
-        }
-        else {
-            cout<<0<<"\n";
-        }
+    int n;
+    cin>>n;
+    if((n > 0 && (n & (n-1))==0)) {
+        cout<<"YES"<<endl;
     }
-    return 0;
+    else {
+        cout<<"NO"<<endl;
+    }
 }

@@ -1,32 +1,30 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-    int t;
-    cin >> t;
-    while (t--) {
-        int n;
-        cin >> n;
-        vector<int> a(n);
-        for (int i = 0; i < n; i++) cin >> a[i];
+void solution() {
+    int n;
+    cin >> n;
+    int evencount = 0, oddcount = 0, positivecount = 0, negativecount = 0;
 
-        map<int, int> cnt;
-        for (int x : a) cnt[x]++;
-
-        if (cnt.size() == 1) {
-            cout << "YES\n";
-        } 
-        else if (cnt.size() == 2) {
-            vector<int> c;
-            for (auto p : cnt) c.push_back(p.second);
-            int x = (n + 1) / 2, y = n / 2;
-            if ((c[0] == x && c[1] == y) || (c[0] == y && c[1] == x))
-                cout << "YES\n";
-            else
-                cout << "NO\n";
-        } 
-        else {
-            cout << "NO\n";
-        }
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        if (x % 2 == 0) evencount++;
+        else oddcount++;
+        if (x > 0) positivecount++;
+        else if (x < 0) negativecount++;
     }
+
+    cout << "Even: " << evencount << "\n";
+    cout << "Odd: " << oddcount << "\n";
+    cout << "Positive: " << positivecount << "\n";
+    cout << "Negative: " << negativecount << "\n";
+}
+
+int main() {
+    ios_base::sync_with_stdio(0);
+    cin.tie(0);
+
+    solution(); 
+    return 0;
 }

@@ -1,19 +1,16 @@
 #include <bits/stdc++.h>
 using namespace std;
 int main() {
-    long long n;
+    int n;
     cin>>n;
-    long long count = 0;
-    count += n/100;
-    n %= 100;
-    count  += n/20;
-    n %= 20;
-    count += n/10;
-    n %= 10;
-    count += n/5;
-    n %= 5;
-    count += n;
-    cout<<count<<endl;
-    return 0;
-
+    int arr[n];
+    int count = 0;
+    for(int i=0;i<n;i++) {
+        cin>>arr[i];
+        if(arr[i]<arr[i+1]) {
+            cout<<arr[i];
+            count++;
+        }
+        
+    }
 }
